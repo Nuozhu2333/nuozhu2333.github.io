@@ -1,87 +1,112 @@
 <!DOCTYPE HTML>
 <html>
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="/avatar.png">
   <link rel="stylesheet" href="/style.css">
   <style>
-      iframe {
-        margin: 0 auto;
-        display: block;
-        width: min(100%, 800px);
-        height: min(600px);
-      }
+    iframe {
+      margin: 0 auto;
+      display: block;
+      width: min(100%, 800px);
+      height: min(600px);
+    }
+
+    /* 返回顶部按钮样式 */
+    #backToTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 50%;
+      background: #333;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+      z-index: 9999;
+    }
+
+    #backToTop.show {
+      opacity: 1;
+      visibility: visible;
+    }
   </style>
   <title>游戏推荐设置</title>
   <script src="/script.js"></script>
 </head>
-<body>
-<div class="titleBar">
-  <a class="openButton" onclick="openNav()">☰</a>
-  <p class="title">游戏推荐设置</p>
-</div>
-<div id="sideNavigator" class="sideNavigator">
-  <a class="closeButton" onclick="closeNav()" href="javascript:void(0)" >☰</a>
-  <a class="navigateUpButton" href="javascript:history.back()">◁</a>
 
-  <div id="links" class="links">
-    <a href="/index.html">主页</a>
-    <a href="/blogs.html">博客</a>
-    <a href="/articles.html">文章</a>
-    <a href="/applications.html">应用</a>
-    <a href="/games.html">游戏</a>
-    <a href="/res.html">资源</a>
-    <br>
+<body>
+  <div class="titleBar">
+    <a class="openButton" onclick="openNav()">☰</a>
+    <p class="title">游戏推荐设置</p>
   </div>
-  <div id="copyrightContainer" class="copyrightContainer">
-    <p id="copyright">© 糯竹</p>
-    <br>
-    <p>Powered by</p>
-    <br>
-    <a style="padding:0" href="https://github.com/"><svg height="32" aria-hidden="true" viewBox="0 0 24 24" version="1.1" width="32" data-view-component="true" class="octicon octicon-mark-github v-align-middle color-fg-default"><path d="M12.5.75C6.146.75 1 5.896 1 12.25c0 5.089 3.292 9.387 7.863 10.91.575.101.79-.244.79-.546 0-.273-.014-1.178-.014-2.142-2.889.532-3.636-.704-3.866-1.35-.13-.331-.69-1.352-1.18-1.625-.402-.216-.977-.748-.014-.762.906-.014 1.553.834 1.769 1.179 1.035 1.74 2.688 1.25 3.349.948.1-.747.402-1.25.733-1.538-2.559-.287-5.232-1.279-5.232-5.678 0-1.25.445-2.285 1.178-3.09-.115-.288-.517-1.467.115-3.048 0 0 .963-.302 3.163 1.179.92-.259 1.897-.388 2.875-.388.977 0 1.955.13 2.875.388 2.2-1.495 3.162-1.179 3.162-1.179.633 1.581.23 2.76.115 3.048.733.805 1.179 1.825 1.179 3.09 0 4.413-2.688 5.39-5.247 5.678.417.36.776 1.05.776 2.128 0 1.538-.014 2.774-.014 3.162 0 .302.216.662.79.547C20.709 21.637 24 17.324 24 12.25 24 5.896 18.854.75 12.5.75Z" fill="white"></path></svg></a>
+  <div id="sideNavigator" class="sideNavigator">
+    <a class="closeButton" onclick="closeNav()" href="javascript:void(0)">☰</a>
+    <a class="navigateUpButton" href="javascript:history.back()">◁</a>
+
+    <div id="links" class="links">
+      <a href="/index.html">主页</a>
+      <a href="/blogs.html">博客</a>
+      <a href="/articles.html">文章</a>
+      <a href="/applications.html">应用</a>
+      <a href="/games.html">游戏</a>
+      <a href="/res.html">资源</a>
+      <br>
+    </div>
+    <div id="copyrightContainer" class="copyrightContainer">
+      <p id="copyright">© 糯竹</p>
+      <br>
+      <p>Powered by</p>
+      <br>
+      <a style="padding:0" href="https://github.com/"><svg height="32" aria-hidden="true" viewBox="0 0 24 24"
+          version="1.1" width="32" data-view-component="true"
+          class="octicon octicon-mark-github v-align-middle color-fg-default">
+          <path
+            d="M12.5.75C6.146.75 1 5.896 1 12.25c0 5.089 3.292 9.387 7.863 10.91.575.101.79-.244.79-.546 0-.273-.014-1.178-.014-2.142-2.889.532-3.636-.704-3.866-1.35-.13-.331-.69-1.352-1.18-1.625-.402-.216-.977-.748-.014-.762.906-.014 1.553.834 1.769 1.179 1.035 1.74 2.688 1.25 3.349.948.1-.747.402-1.25.733-1.538-2.559-.287-5.232-1.279-5.232-5.678 0-1.25.445-2.285 1.178-3.09-.115-.288-.517-1.467.115-3.048 0 0 .963-.302 3.163 1.179.92-.259 1.897-.388 2.875-.388.977 0 1.955.13 2.875.388 2.2-1.495 3.162-1.179 3.162-1.179.633 1.581.23 2.76.115 3.048.733.805 1.179 1.825 1.179 3.09 0 4.413-2.688 5.39-5.247 5.678.417.36.776 1.05.776 2.128 0 1.538-.014 2.774-.014 3.162 0 .302.216.662.79.547C20.709 21.637 24 17.324 24 12.25 24 5.896 18.854.75 12.5.75Z"
+            fill="white"></path>
+        </svg></a>
+    </div>
   </div>
-</div>
-<div class="mainContainer">
-  <h1>游戏推荐设置</h1>
-  <h2>中字英配</h2>
-  <p>众所周知，泰坦陨落2的官中挺好的，<del>就是有点烂，</del>但台配实在过于出戏，这里记录一下怎么设置为中字英配。</p>
-  <p>方法来源于<a class="normalLink" href="https://www.bilibili.com/video/BV18h411h78i/" target="_blank">这个视频</a>，下面总结一下。</p>
-  <iframe src="https://www.bilibili.com/video/BV18h411h78i/"></iframe>
-  <p>下载<a class="normalLink" href="https://pan.baidu.com/s/1qU-pOjssQKVDf7axFy-2bg" target="_blank">网盘</a>里的文件，提取码：2l1e。</p>
-  <p>在 Steam 中将游戏语言改成英文，打开游戏根目录下的"r2\sound\"文件夹，备份所有带有 english 字段的文件。</p>
-  <p>在 Steam 中将游戏语言改成繁体中文，把刚刚备份的文件复制回去。</p>
-  <p>打开游戏根目录下的"bin\x64_retail\"文件夹，把下载的文件复制进去替换掉原来的client.dll即可。</p>
-  <br>
-  <h2>强制开启无边框窗口</h2>
-  <p>游戏里只能设置为窗口化或全屏，无边框窗口可以在 Steam 里设置。</p>
-  <p>在 Steam 中找到游戏，点击“管理”，在“通用-启动选项”中输入-windowed -noborder可强制开启无边框窗口。</p>
-  <p>这样可以避免出现祖传的全屏变窗口化的bug，而且还能享受无边框窗口切多任务不会卡的好处。而且这个方法比用 Watt Toolkit 强制开无边框窗口效果更好。</p>
-  <p>设置后用 EA App 启动游戏也能生效。进游戏后记得把输入法切成英文键盘。</p>
-  <img src="res/Borderless_Window.png" style="width:100%; height:auto;" alt="无边框窗口">
-  <br>
-  <h2>解决无法进入多人模式的问题</h2>
-  <p>英特尔10代之后的 CPU 普遍存在无法进入多人模式的情况。</p>
-  <p>打开控制面板，定位到“控制面板\系统和安全\系统”（右键“此电脑”，点击“属性”一项即可快速打开），点击左侧导航栏“高级系统设置”一项，在弹出的对话框中点击“环境变量”。</p>
-  <p>新建环境变量。</p>
-  <p><b>变量名：</b>OPENSSL_ia32cap</p>
-  <p><b>变量值：</b>~0x200000200000000</p>
-  <p>重启电脑即可。</p>
-  <img src="res/Environment_Variables.png" style="width:100%; height:auto;" alt="环境变量">
-  <br>
-  <p>创建时间：2025/11/03</p>
-  <p>上次修订时间：2025/11/03</p>
-  <button id="backToTop" onclick="scrollToTop()">↑</button>
-  <script>
-    const backToTopButton = document.getElementById("backToTop");
-    window.onscroll = function() {
-      if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
-        backToTopButton.classList.add("show");
-      } else {
-        backToTopButton.classList.remove("show");
-      }
-    };
-</script>
-</div>
+  <div class="mainContainer">
+    <h1>游戏推荐设置</h1>
+    <h2>中字英配</h2>
+    <p>众所周知，泰坦陨落2的官中挺好的，<del>就是有点烂，</del>但台配实在过于出戏，这里记录一下怎么设置为中字英配。</p>
+    <p>方法来源于<a class="normalLink" href="https://www.bilibili.com/video/BV18h411h78i/" target="_blank">这个视频</a>，下面总结一下。
+    </p>
+    <iframe src="https://www.bilibili.com/video/BV18h411h78i/"></iframe>
+    <p>下载<a class="normalLink" href="https://pan.baidu.com/s/1qU-pOjssQKVDf7axFy-2bg"
+        target="_blank">网盘</a>里的文件，提取码：2l1e。</p>
+    <p>在 Steam 中将游戏语言改成英文，打开游戏根目录下的"r2\sound\"文件夹，备份所有带有 english 字段的文件。</p>
+    <p>在 Steam 中将游戏语言改成繁体中文，把刚刚备份的文件复制回去。</p>
+    <p>打开游戏根目录下的"bin\x64_retail\"文件夹，把下载的文件复制进去替换掉原来的client.dll即可。</p>
+    <br>
+    <h2>强制开启无边框窗口</h2>
+    <p>游戏里只能设置为窗口化或全屏，无边框窗口可以在 Steam 里设置。</p>
+    <p>在 Steam 中找到游戏，点击“管理”，在“通用-启动选项”中输入-windowed -noborder可强制开启无边框窗口。</p>
+    <p>这样可以避免出现祖传的全屏变窗口化的bug，而且还能享受无边框窗口切多任务不会卡的好处。而且这个方法比用 Watt Toolkit 强制开无边框窗口效果更好。</p>
+    <p>设置后用 EA App 启动游戏也能生效。进游戏后记得把输入法切成英文键盘。</p>
+    <img src="res/Borderless_Window.png" style="width:100%; height:auto;" alt="无边框窗口">
+    <br>
+    <h2>解决无法进入多人模式的问题</h2>
+    <p>英特尔10代之后的 CPU 普遍存在无法进入多人模式的情况。</p>
+    <p>打开控制面板，定位到“控制面板\系统和安全\系统”（右键“此电脑”，点击“属性”一项即可快速打开），点击左侧导航栏“高级系统设置”一项，在弹出的对话框中点击“环境变量”。</p>
+    <p>新建环境变量。</p>
+    <p><b>变量名：</b>OPENSSL_ia32cap</p>
+    <p><b>变量值：</b>~0x200000200000000</p>
+    <p>重启电脑即可。</p>
+    <img src="res/Environment_Variables.png" style="width:100%; height:auto;" alt="环境变量">
+    <br>
+    <p>创建时间：2025/11/03</p>
+    <p>上次修订时间：2025/11/03</p>
+
+  </div>
 </body>
+
 </html>
